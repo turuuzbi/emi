@@ -1,26 +1,193 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ededed;
+  /* her palette */
+  --her-1: #33ff99;
+  --her-2: #33ffff;
+  --her-mid: #5bffd0;
+  /* the seam */
+  --seam: #33ffff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-cormorant);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* ---- two-tone text ---- */
+.her-text {
+  background: linear-gradient(115deg, var(--her-1) 0%, var(--her-mid) 55%, var(--her-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 28px rgba(51, 255, 255, 0.45));
+}
+
+.him-text {
+  color: #ffffff;
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+/* ---- her side: drifting light orbs ---- */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.95),
+    rgba(91, 255, 208, 0.85) 35%,
+    rgba(51, 255, 255, 0.15) 70%,
+    transparent 72%
+  );
+  filter: blur(0.4px);
+  animation: float-up linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(20px) translateX(0) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-45vh) translateX(14px) scale(1);
+  }
+  88% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-92vh) translateX(-8px) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* ---- her side: soft bloom ---- */
+.bloom {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  animation: breathe 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+/* ---- his side: twinkling stars ---- */
+.star {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 9999px;
+  animation: twinkle ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* a few 4-point sparkle stars */
+.star-cross {
+  position: absolute;
+  color: #ffffff;
+  animation: twinkle ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+/* ---- his side: faint XO monograms ---- */
+.xo-mark {
+  position: absolute;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.05);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ---- the seam ---- */
+.seam {
+  animation: seam-pulse 6s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@keyframes seam-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* gentle entrance for the centerpiece */
+.rise {
+  animation: rise-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.rise-1 { animation-delay: 0.1s; }
+.rise-2 { animation-delay: 0.35s; }
+.rise-3 { animation-delay: 0.6s; }
+.rise-4 { animation-delay: 0.85s; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* scroll hint */
+.hint {
+  animation: hint-bob 2.4s ease-in-out infinite;
+}
+@keyframes hint-bob {
+  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+/* smooth jump from the hero down to the story */
+html {
+  scroll-behavior: smooth;
+}
+
+/* scroll-reveal for the story + letters */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orb, .bloom, .star, .star-cross, .seam, .rise, .hint {
+    animation: none !important;
+  }
+  .rise { opacity: 1; transform: none; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
