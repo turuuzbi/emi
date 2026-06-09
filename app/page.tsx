@@ -1,5 +1,6 @@
 import Hero from "./Hero";
 import Timeline from "./Timeline";
+import Working from "./Working";
 import Letters from "./Letters";
 
 export default function Home() {
@@ -7,6 +8,7 @@ export default function Home() {
     <>
       <Hero />
       <Timeline />
+      <Working />
       <Letters />
     </>
   );

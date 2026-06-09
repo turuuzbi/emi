@@ -73,6 +73,58 @@ export const TIMELINE: StoryEntry[] = [
 ];
 
 /* ====================================================================
+ *  WHAT I'M WORKING ON — the honest, in-progress part.
+ *  These are the real things you're changing. NOT a checklist of wins —
+ *  the point is that they're unfinished, on purpose. Be specific and
+ *  vulnerable; that's what makes it land.
+ *
+ *  ⚠  The three below are EXAMPLES to show the tone. Replace every one
+ *  with your own truth. Copy a { ... } block to add more.
+ *  note  is an OPTIONAL quiet aside — where you honestly are with it.
+ * ==================================================================== */
+export type WorkItem = {
+  title: Loc;
+  body: Loc;
+  note?: Loc;
+};
+
+export const WORKING: WorkItem[] = [
+  {
+    title: { en: "Listening before I defend", mn: "Өмгөөлөхөөсөө өмнө сонсох" },
+    body: {
+      en: "When something I did hurt you, my first instinct was to explain myself. I'm learning to just hear you first — to sit with it before I say a word.",
+      mn: "Миний хийсэн зүйл чамайг гомдоосон үед миний анхны зөн нь өөрийгөө тайлбарлах байсан. Одоо би эхлээд чамайг л сонсож, юу ч хэлэхээсээ өмнө түр эргэцүүлж сурч байна.",
+    },
+    note: {
+      en: "Still catching myself — but now I notice it.",
+      mn: "Одоо ч өөрийгөө барьж амждаггүй үе бий — гэхдээ би үүнийгээ анзаардаг болсон.",
+    },
+  },
+  {
+    title: { en: "Saying what I mean", mn: "Бодлоо тодорхой хэлэх" },
+    body: {
+      en: "I've never been good with words, and it's cost us. I'm slowing down to say things clearly and gently, instead of going quiet or getting tangled.",
+      mn: "Би үгээ олж хэлж чаддаггүй байсан нь биднийг хохироосон. Дуугаа хураах эсвэл үг минь ороолдох оронд, би удаашран, тодорхой бөгөөд зөөлөн хэлж сурч байна.",
+    },
+    note: {
+      en: "Some days better than others. I keep trying.",
+      mn: "Зарим өдөр илүү, зарим өдөр дутуу. Гэхдээ би хичээсээр л байна.",
+    },
+  },
+  {
+    title: { en: "Steady, not just intense", mn: "Тогтвортой, зүгээр л дүрэлзсэн биш" },
+    body: {
+      en: "Big gestures are easy for a day. I'm choosing the small, consistent things — showing up the same way tomorrow, and the day after.",
+      mn: "Том дохио зангаа нэг өдөр амархан. Би харин жижиг, тогтвортой зүйлсийг сонгож байна — маргааш ч, түүний дараа ч адилхан хажууд чинь байх.",
+    },
+    note: {
+      en: "Watch the days, not the promises.",
+      mn: "Амлалтыг бус, өдрүүдийг хараарай.",
+    },
+  },
+];
+
+/* ====================================================================
  *  LETTERS TO HER.
  *  Copy a { ... } block to add a letter. New ones at the TOP show first.
  *  In  body , press Enter for new paragraphs — they're kept.
